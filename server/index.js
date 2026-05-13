@@ -13,18 +13,20 @@ cors:{
 
 })
 
-
+const mensajes = []
 io.on('connection', (socket) => {
     console.log('Alguien se conecto');
 
-    socket.emit("Bienvenida", "Holi UwU")
+    socket.emit("mensaje", mensajes)
 
     socket.on("mensaje", (mensaje) => {
         console.log(mensaje);
+        mensajes.push(mensaje);
+        io.emit("mensaje", mensajes);
     });
 });
 
-server.listen(3001), () => {
+server.listen(3000), () => {
     console.log('Corriendo');
 }
 

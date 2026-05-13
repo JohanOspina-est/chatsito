@@ -8,7 +8,6 @@ function App() {
   const [socket, setSocket] = useState()
   const [user, setUser] = useState("")
 
-
   // Conexion entre server y frontend
   // El arreglo vacío indica que se va a cargar la función al momento de cargar la página
   useEffect(() => {
